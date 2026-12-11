@@ -140,6 +140,9 @@ For each station: the claim the listener checked, slide, ✅/❌, listener's ini
 - **Listener initials:** HB
 
 Quiz Answer:
+The discount factor determines how much an agent values future rewards compared to immediate rewards. At γ = 0.8, the agent prefers Snack now because it values immediate rewards more. At γ = 0.9, it prefers Feast later because it gives more importance to future rewards.
+
+Correct
 
 ### **Station C — Partner 1 teaches Partner 2**
 - **Claim checked:** When state s₆ becomes a cliff, the optimal action at s₃ changes from Down to Left because entering the cliff gives a −10 penalty.
@@ -148,12 +151,11 @@ Quiz Answer:
 - **Listener initials:** HB
 
 Quiz Answer: 
-
+The optimal action changed because moving Down could lead to s₆, which now gives an immediate reward of -10 and terminates the episode. Moving Left became the safer option because it avoids the cliff and provides a higher expected return. Therefore, the agent chooses Left to maximize its expected reward.
+Correct
 ## Catch the AI
 
 Prompt: · What the AI said: · Why it's wrong (slide and numbers):
-
-
 
 ## Exit ticket (each partner alone, no AI)
 
@@ -180,4 +182,16 @@ Partner 2: E1 … E2 … E3 … E4 …
 
 ## Quiz answers
 
+**Station A Quiz**
+**Answer:**
+
+The discount factor determines how much an agent values future rewards compared to immediate rewards. At γ = 0.8, the agent prefers Snack now because it values immediate rewards more. At γ = 0.9, it prefers Feast later because it gives more importance to future rewards.
+
+Correct
+
+**Station C Quiz**
+**Answer:**
+The optimal action changed because moving Down could lead to s₆, which now gives an immediate reward of -10 and terminates the episode. Moving Left became the safer option because it avoids the cliff and provides a higher expected return. Therefore, the agent chooses Left to maximize its expected reward.
+
+Correct
 
