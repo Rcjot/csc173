@@ -70,7 +70,60 @@ Result: ✅ Consistent (after checking Slide 5).
 
 ## Station C (Partner 1)
 
-(same headings)
+### Explore
+C1.  For **s₈** and **Right** 100 times, **87** went as intended, **13** slipped · average reward **8.70**. For **s₃** and try **Right** 100 times,  **91** went as intended, **9** slipped · average reward **-0.91**. It is because it went to a wall more times than it went to a reward. 
+C2. Right is 0.90, Up is 0.50, Left is 0.50, and Down is -0.57.
+C3. At γ = 0.9, slip 10%,  V(s₁) = 6.96 with right and down, V(s₅) = 8.68 with right and down, V(s₈) = 9.78 with right.  When **s₆ is a cliff** is ticked, V(s₃) = 4.67 with left arrow.
+
+### Verify
+
+**1. Q-values Comparison with C2**
+
+I compared the AI's calculated Q-values with the values recorded from the Slide 18 demonstration.
+
+The AI calculated:
+- Right = 9.00
+- Up = 0
+- Left = 0
+- Down = 0
+
+However, the demonstration produced:
+- Right = 9.00
+- Up = 0.50
+- Left = 0.50
+- Down = -0.57
+
+The AI correctly calculated the value of moving Right. However, it incorrectly calculated the other three actions because it failed to account for all possible stochastic transitions.
+
+For Up and Left, it overlooked the 5% probability of slipping into the goal, which contributes an additional expected reward of +0.50. For Down, it failed to account for the negative reward of hitting the boundary and the possibility of slipping into the goal.
+
+**Result: ❌ Partially incorrect.** The AI correctly calculated Right but made mistakes in its calculations for Up, Left, and Down.
+
+**2. Cliff Explanation (C3)**
+
+I compared the AI's explanation with the Slide 19 demonstration.
+
+The AI explained that without the cliff, moving Down from s₃ is preferable because it leads toward the goal. However, when s₆ becomes a cliff, moving Down becomes dangerous because entering s₆ results in a -10 reward. Moving Left becomes the safer option.
+
+In the demonstration, after enabling the cliff, V(s₃) became 4.67 and the optimal action changed to Left.
+
+**Result: ✅ Consistent.** The AI's explanation agrees with the observed change in the optimal policy.
+
+**3. Terminal State and Future Value (Slide 18)**
+
+The AI explained that reaching s₉ gives an immediate reward of +10, but because s₉ is a terminal state, there are no additional future rewards to collect. Therefore, its continuation value in the Bellman calculation is 0.
+
+This distinguishes the immediate reward for entering the goal from the future value after reaching it.
+
+**Result: ✅ Conceptually correct.** The explanation is consistent with the terminal-state principle demonstrated in Slide 18.
+### Summary
+
+- **Stochastic transitions:** Actions do not always produce the intended movement because there is a 10% chance of slipping. The expected reward depends on all possible outcomes, including reaching the goal or hitting a wall.
+- **Bellman equation and value iteration:** The value of a state depends on the expected rewards and discounted future values of its possible next states. This allows the agent to determine which actions provide the highest expected return.
+- **Optimal policy and cliffs:** The best action can change when the environment changes. In our demonstration, making s₆ a cliff caused the optimal action at s₃ to change from Down to Left because avoiding the -10 cliff penalty became more valuable.
+### Quiz Question for Partner 2
+
+**Question:** In Grid World, why did the optimal action at s₃ change from Down to Left after s₆ was marked as a cliff? Explain how the -10 cliff penalty affects the agent's decision.
 
 ## Station D (Partner 2)
 
@@ -80,13 +133,51 @@ Result: ✅ Consistent (after checking Slide 5).
 
 For each station: the claim the listener checked, slide, ✅/❌, listener's initials; the quiz answer and whether it was right.
 
+### **Station A — Partner 1 teaches Partner 2**
+- **Claim checked:** A higher discount factor (γ) makes the agent value future rewards more compared to immediate rewards.
+- **Slide:** 8
+- **Result:** ✅
+- **Listener initials:** HB
+
+Quiz Answer:
+
+### **Station C — Partner 1 teaches Partner 2**
+- **Claim checked:** When state s₆ becomes a cliff, the optimal action at s₃ changes from Down to Left because entering the cliff gives a −10 penalty.
+- **Slide:** 19
+- **Result:** ✅
+- **Listener initials:** HB
+
+Quiz Answer: 
+
 ## Catch the AI
 
 Prompt: · What the AI said: · Why it's wrong (slide and numbers):
 
+
+
 ## Exit ticket (each partner alone, no AI)
 
-Partner 1: E1 … E2 … E3 … E4 …
+Partner 1: 
+
+**E1.** Name the four things in the agent–environment loop, and say which one is the agent’s **only** learning signal.
+the four things are state, action, reward, and next state. The reward is the only learning signal.
+
+**E2.** With γ = 0.9, is +10 three steps from now worth more or less than +8 right now? Show the multiplication.
+
+It is worth less. 
+We calculate the discounted reward: $$G = 10(0.9)^3$$ $$G = 10(0.729) = 7.29$$
+Since 7.29 < 8, receiving +10 three steps later is worth less than receiving +8 right now.
+
+**E3.** In one sentence: why did the agent on slide 19 avoid walking past the cliff even though the path is shorter?
+
+because the potential of getting the -10 penalty makes that shorter route riskier and it considers it less valuable than taking a safer route. 
+
+**E4.** Why can’t we store a Q-table for an Atari game played from pixels, and what replaces it?
+
+Because an Atari game played from pixels is large, instead we can use a neural network, Q-network in particular to approximate the Q-values from the pixel input, rather than storing a separate value for every possible state.
+
 Partner 2: E1 … E2 … E3 … E4 …
 
 ## Quiz answers
+
+

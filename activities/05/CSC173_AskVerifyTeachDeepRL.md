@@ -276,7 +276,7 @@ Only the version at each commit is checked. The two copies are compared: if they
 | Criterion        | Points | Full marks when                                                                                                                             |
 | ---------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Warm-up          | 1      | Both partners answered alone before comparing.                                                                                              |
-| Stations (4 × 2) | 8      | For each station: the Explore numbers match the demos (1), and every checkable AI answer is marked ✅/❌ with a reason (1).                 |
+| Stations (4 × 2) | 8      | For each station: the Explore numbers match the demos (1), and every checkable AI answer is marked ✅/❌ with a reason (1).                   |
 | Teach-backs      | 4      | For each station, the listener checked one claim on the slides and answered the quiz question (initials on the sheet). 1 point per station. |
 | Catch the AI     | 3      | A real AI mistake (1), proved wrong with a specific slide and numbers (2).                                                                  |
 | AI logs          | 2      | Both partners’ logs in `ai-log.md` are complete, with their own prompts.                                                                    |
