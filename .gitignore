@@ -6,3 +6,6 @@ sample_dataset/
 my_dataset/
 *.png
 *.jpg
+
+
+.obsidian/
