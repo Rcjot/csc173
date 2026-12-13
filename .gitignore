@@ -7,5 +7,9 @@ my_dataset/
 *.png
 *.jpg
 
+!final-project/images/*.png
+!final-project/images/*.jpg
+!final-project/images/
+
 
 .obsidian/
