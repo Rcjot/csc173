@@ -1,0 +1,35 @@
+# Experiment configuration for the expert-only conditioning ablation: f(X, E).
+# Load with: colorengarde.training.config.load_experiment_config("conf/train_expert_only.yaml")
+#
+# Same records, splits, and schedule as conf/train.yaml and conf/train_image_only.yaml;
+# the only difference is the architecture, so the comparison isolates E.
+
+experiment:
+  num_epochs: 60
+  output_dir: outputs/training/expert_only_unet
+
+  wandb:
+    enabled: true
+    project: color-engarde
+    entity: null
+    run_name: expert_only_unet_1
+    mode: online
+    tags: [expert-only-ablation]
+    notes: ""
+    log_images: false
+    image_interval: 10
+    image_max_items: 4
+
+hyperparams:
+  architecture: expert_conditioned_unet
+  patch_size: 256
+  base_channels: 16
+  batch_size: 4
+  learning_rate: 2.0e-4
+  weight_decay: 1.0e-5
+  patience: 12
+  min_delta: 1.0e-4
+  use_amp: true
+  seed: 42
+  num_workers: 0
+  max_train_batches: null

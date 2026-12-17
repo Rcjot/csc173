@@ -1,0 +1,60 @@
+# Experiment configuration for M7.1 (SegFormer + detail skip) at 512 px, with a
+# gradient-domain objective term.
+#
+# Load with:
+#   colorengarde.training.config.load_experiment_config("conf/train_segformer_unet_detail_512_detloss.yaml")
+#
+# What differs from conf/train_segformer_unet_detail.yaml (M7.1 at 256, pure masked L1):
+#
+#   patch_size: 512          the decoder now trains on the feature scale it meets at
+#                            1024-px inference (stage-1 map 128x128 instead of 64x64).
+#   detail_loss_weight: 0.1  adds 0.1 * |grad(pred) - grad(target)| to masked L1. Pure
+#                            L1's optimum is locally smooth; measured on the 256-px M7
+#                            run, 51% of the target's high-frequency energy survived
+#                            while masked L1 still improved over the conv U-Net.
+#   select_metric: combined  checkpoints and the LR plateau follow the same objective
+#                            the model is trained on, not plain L1.
+#   num_workers: 4           an epoch was ~64 s at 256 px, of which ~6 s was GPU work;
+#                            the rest was single-threaded TIFF decoding.
+#
+# Everything else (records, source-grouped split, normalization, encoder, schedule,
+# early-stopping rule) is identical to the M7.1 run so the comparison stays one-factor.
+
+experiment:
+  num_epochs: 60
+  output_dir: outputs/experiments/notebook10_2_segformer_unet_detail_512_detloss
+
+  wandb:
+    enabled: true
+    project: color-engarde
+    entity: null
+    run_name: segformer_unet_detail_512_detloss
+    mode: online
+    tags: [segformer-unet, M7.1, crop512, detail-loss]
+    notes: "M7.1 at 512px with 0.1 * gradient L1; checkpoint selection on the combined objective"
+    log_images: false
+    image_interval: 10
+    image_max_items: 4
+
+hyperparams:
+  architecture: segformer_unet_detail_conditioned
+  patch_size: 512
+  base_channels: 16
+  condition_dim: 64
+  batch_size: 4
+  learning_rate: 2.0e-4
+  weight_decay: 1.0e-5
+  patience: 12
+  min_delta: 1.0e-4
+  use_amp: true
+  seed: 42
+  num_workers: 4
+  max_train_batches: null
+
+  segformer_model_name: nvidia/segformer-b0-finetuned-ade-512-512
+  encoder_trainable: frozen
+  encoder_learning_rate: 1.0e-5
+
+  detail_channels: 8
+  detail_loss_weight: 0.1
+  select_metric: combined

@@ -1,0 +1,35 @@
+# Experiment configuration for the preference/expert-conditioned U-Net.
+# Load with: colorengarde.training.config.load_experiment_config("conf/train.yaml")
+# Unknown keys are rejected, so typos fail loudly instead of being ignored.
+
+experiment:
+  num_epochs: 60
+  output_dir: outputs/training/conditioned_unet
+
+  # Weights & Biases. Set enabled: true (or pass --wandb on the CLI) to log runs.
+  # Credentials come from `wandb login` / $WANDB_API_KEY; self-hosted instances
+  # work by setting $WANDB_BASE_URL, as in the TRACERS project.
+  wandb:
+    enabled: true
+    project: color-engarde
+    entity: null
+    run_name: notebook8-run-1 # null -> wandb-generated name
+    mode: online # online | offline | disabled
+    tags: [FiLM_expert_standard]
+    notes: ""
+    log_images: false # log input/target/prediction panels
+    image_interval: 10 # epochs between image panels
+    image_max_items: 4 # validation samples per panel
+
+hyperparams:
+  patch_size: 256
+  base_channels: 16
+  batch_size: 4
+  learning_rate: 2.0e-4
+  weight_decay: 1.0e-5
+  patience: 12
+  min_delta: 1.0e-4
+  use_amp: true
+  seed: 42
+  num_workers: 0
+  max_train_batches: null # null -> use every batch (debug/short runs)

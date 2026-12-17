@@ -1,0 +1,32 @@
+# Experiment configuration for the image-only conditioning ablation.
+# Load with: colorengarde.training.config.load_experiment_config("conf/train_image_only.yaml")
+
+experiment:
+  num_epochs: 60
+  output_dir: outputs/training/image_only_unet
+
+  wandb:
+    enabled: true
+    project: color-engarde
+    entity: null
+    run_name: image_only_unet_1
+    mode: online
+    tags: [image-only-ablation]
+    notes: ""
+    log_images: true
+    image_interval: 10
+    image_max_items: 4
+
+hyperparams:
+  architecture: image_only_unet
+  patch_size: 256
+  base_channels: 16
+  batch_size: 4
+  learning_rate: 2.0e-4
+  weight_decay: 1.0e-5
+  patience: 12
+  min_delta: 1.0e-4
+  use_amp: true
+  seed: 42
+  num_workers: 0
+  max_train_batches: null

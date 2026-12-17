@@ -1,0 +1,36 @@
+# Experiment configuration for Notebook 09: semantic (SegFormer) FiLM-conditioned U-Net.
+# Load with: colorengarde.training.config.load_experiment_config("conf/train_semantic.yaml")
+#
+# Same records, splits and schedule as conf/train.yaml; the only difference is the
+# architecture (frozen ADE20k SegFormer prior fused into encoder stage 1), so Notebook 08
+# vs Notebook 09 isolates the semantic branch.
+
+experiment:
+  num_epochs: 60
+  output_dir: outputs/training/semantic_unet
+
+  wandb:
+    enabled: true
+    project: color-engarde
+    entity: null
+    run_name: semantic_unet_1
+    mode: online
+    tags: [semantic]
+    notes: ""
+    log_images: false
+    image_interval: 10
+    image_max_items: 4
+
+hyperparams:
+  architecture: semantic_conditioned_unet
+  patch_size: 256
+  base_channels: 16
+  batch_size: 4
+  learning_rate: 2.0e-4
+  weight_decay: 1.0e-5
+  patience: 12
+  min_delta: 1.0e-4
+  use_amp: true
+  seed: 42
+  num_workers: 0
+  max_train_batches: null

@@ -1,0 +1,45 @@
+# Experiment configuration for M7.1: SegFormer encoder + conditioned decoder with a
+# high-resolution detail skip.
+# Load with: colorengarde.training.config.load_experiment_config("conf/train_segformer_unet_detail.yaml")
+#
+# Identical to conf/train_segformer_unet.yaml (M7) except for `architecture` and the new
+# `detail_channels` width, so a difference between the two runs isolates the detail
+# pathway. Same records, source-grouped split, crop, normalisation, loss, optimizer,
+# schedule and checkpoint-selection rule.
+
+experiment:
+  num_epochs: 60
+  output_dir: outputs/experiments/notebook10_1_segformer_unet_detail
+
+  wandb:
+    enabled: true
+    project: color-engarde
+    entity: null
+    run_name: segformer_unet_detail_1
+    mode: online
+    tags: [segformer-unet, M7.1, detail-skip]
+    notes: "M7 + high-resolution detail skip fused at H/2 and H; frozen SegFormer encoder"
+    log_images: false
+    image_interval: 10
+    image_max_items: 4
+
+hyperparams:
+  architecture: segformer_unet_detail_conditioned
+  patch_size: 256
+  base_channels: 16
+  condition_dim: 64
+  detail_channels: 8
+  batch_size: 4
+  learning_rate: 2.0e-4
+  weight_decay: 1.0e-5
+  patience: 12
+  min_delta: 1.0e-4
+  use_amp: true
+  seed: 42
+  num_workers: 0
+  max_train_batches: null
+
+  # Encoder stays frozen: M7.1 isolates the detail pathway, not encoder fine-tuning.
+  segformer_model_name: nvidia/segformer-b0-finetuned-ade-512-512
+  encoder_trainable: frozen
+  encoder_learning_rate: 1.0e-5
