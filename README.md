@@ -527,4 +527,4 @@ SegFormer-B0 prior)
 
 ## GitHub Pages
 
-Project site: [https://rcjot.github.io/color-engarde/](https://rcjot.github.io/color-engarde/)
+Project site: [https://rcjot.github.io/csc-173/](https://rcjot.github.io/csc-173/)
