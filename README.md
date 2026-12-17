@@ -74,7 +74,7 @@ has to beat.
 | 5   | Run the conditioning ablations: image-only, expert-only, preference+expert, semantic                                                          | **Done** — seven-rung ladder on identical splits                        |
 | 6   | Package the model and ship a demo that takes a photo, seven sliders and an expert choice                                                      | **Done** — Gradio app, package loader, 87 passing tests                 |
 
-![One source photograph and the five expert renditions the model is trained to reproduce (input render first)](images/dataset_sample.png)
+![One source photograph and the five expert renditions the model is trained to reproduce (input render first)](final-project/images//dataset_sample.png)
 
 ## Related Work
 
@@ -149,7 +149,7 @@ carried into the loss.
 
 ### Architecture
 
-![Pipeline and conditioned U-Net](images/architecture.png)
+![Pipeline and conditioned U-Net](final-project/images//architecture.png)
 
 The condition path is deliberately small. The seven normalised values go through a
 `7→64→64` MLP, the expert ID through `nn.Embedding(5, 64)`, and the two are concatenated and
@@ -169,11 +169,11 @@ same sRGB `[0,1]` representation as the target.
 
 **M4 — semantic-prior U-Net.** M4 keeps M3’s convolutional U-Net and its `(X, P, E)` FiLM conditioning. A frozen ADE20K-pretrained SegFormer-B0 processes a resized copy of the input; its class-probability maps are projected and fused with the first U-Net encoder stage. It is an auxiliary semantic feature branch, not a replacement encoder. In this experiment, the semantic prior did not improve held-out results over M3.
 
-![M4 architecture: M3 convolutional U-Net with frozen SegFormer semantic prior fused at encoder stage 1](images/architecture_m4.png)
+![M4 architecture: M3 convolutional U-Net with frozen SegFormer semantic prior fused at encoder stage 1](final-project/images//architecture_m4.png)
 
 **M7.1 — SegFormer U-Net with detail skips.** M7.1 replaces M3’s convolutional encoder with a frozen hierarchical SegFormer-B0 encoder and uses a conditioned convolutional decoder. Since SegFormer’s finest feature map is at H/4, two unconditioned convolutional paths from the RGB input add detail at H/2 and full resolution. Develop values and expert identity still condition the decoder through FiLM. M7.1 achieved the best test masked L1 in the reported ladder; its detail pathway also addresses the softer outputs seen in M7.
 
-![M7.1 architecture: SegFormer encoder, FiLM-conditioned decoder, and half-/full-resolution detail paths](images/architecture_m7_1.png)
+![M7.1 architecture: SegFormer encoder, FiLM-conditioned decoder, and half-/full-resolution detail paths](final-project/images//architecture_m7_1.png)
 
 Seven models were trained, all on the same 614 / 158 / 194 records, crops, seed and schedule:
 
@@ -235,7 +235,7 @@ metadata = trainer.fit()          # checkpoint selected on validation masked L1
 
 ## Experiments & Results
 
-**Metrics.** _Masked L1_ is the mean absolute error over pixels valid in both images, on the
+**Metrics.** _Masked L1_ is the mean absolute error over pixels valid in both final-project/images/, on the
 `[0,1]` representation; _masked PSNR_ is `10·log10(1/MSE)` from the same masked MSE, computed
 over the whole split. _Detail L1_ is the same average over image gradients, and _detail
 retained_ is the ratio of predicted to target gradient energy (100 % = as much structure as
@@ -289,7 +289,7 @@ gradient term changed together in that run, so it is not a clean two-factor attr
 0.0024 L1 is below this project's ~0.003 single-seed noise floor: **M7.1 and M7.1-detloss are
 not distinguishable on L1 alone; they are distinguishable on retained detail.**
 
-![Validation curves for the ladder, re-scored test L1 on identical 512² crops, and detail retention](images/training_curves.png)
+![Validation curves for the ladder, re-scored test L1 on identical 512² crops, and detail retention](final-project/images//training_curves.png)
 
 ### Per-expert behaviour (test masked L1, 256² crops)
 
@@ -349,7 +349,7 @@ to beat it.
 
 ### Demo
 
-![Held-out predictions from M7.1: input, prediction, expert-edited target, |error|×3](images/test_predictions_m7_1.jpg)
+![Held-out predictions from M7.1: input, prediction, expert-edited target, |error|×3](final-project/images//test_predictions_m7_1.jpg)
 
 The Gradio app takes one photograph, seven sliders and generates all five expert renditions
 side by side, with a model selector across every package in this report (image-only and
