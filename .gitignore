@@ -10,6 +10,10 @@ my_dataset/
 !final-project/images/*.png
 !final-project/images/*.jpg
 !final-project/images/
+!final-project/docs/
+!final-project/docs/images/
+!final-project/docs/images/inference/
+!final-project/docs/images/inference/*.jpg
 
 
 .obsidian/
