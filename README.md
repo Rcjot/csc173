@@ -5,4 +5,5 @@ _Mindanao State University – Iligan Institute of Technology_
 
 ## GitHub Pages
 
+Midterms Project site: [https://rcjot.github.io/csc173/midterms-project](https://rcjot.github.io/csc173/midterms-project)  
 Final Project site: [https://rcjot.github.io/csc173/final-project](https://rcjot.github.io/csc173/final-project)
