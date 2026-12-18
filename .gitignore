@@ -17,3 +17,7 @@ my_dataset/
 
 
 .obsidian/
+
+!midterms-project/src/tracers/animations/*.png
+!midterms-project/src/tracers/charts/
+!midterms-project/src/tracers/charts/*.py
